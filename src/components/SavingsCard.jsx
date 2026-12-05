@@ -20,8 +20,8 @@ export default function SavingsCard({ goal, onEdit, onDelete }) {
         </div>
       </div>
       <div className="my-6 grid place-items-center">
-        <div className="grid h-32 w-32 place-items-center rounded-full" style={{ background: `conic-gradient(#10b981 ${percent}%, #e2e8f0 0)` }}>
-          <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-center dark:bg-slate-900">
+        <div className="grid h-32 w-32 place-items-center rounded-full" style={{ background: `conic-gradient(#10b981 ${percent}%, ${settings.theme === "dark" ? "#29443b" : "#e2e8f0"} 0)` }}>
+          <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-center dark:bg-[#122721]">
             <span className="text-2xl font-black">{Math.round(percent)}%</span>
           </div>
         </div>

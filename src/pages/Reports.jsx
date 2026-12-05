@@ -22,9 +22,9 @@ export default function Reports() {
     <div className="space-y-6 pb-16 lg:pb-0">
       <section className="panel flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div>
-          <p className="text-sm font-semibold text-emerald-500">Report Center</p>
-          <h2 className="text-2xl font-black">Generate portfolio-ready finance reports</h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Includes summary, income, expenses, budgets, savings, predictions, and transaction history.</p>
+          <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">Your finances at a glance</p>
+          <h2 className="text-2xl font-bold tracking-tight">Reports &amp; exports</h2>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">Download a polished PDF for sharing or a CSV to explore your transaction data in a spreadsheet.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button
@@ -34,9 +34,9 @@ export default function Reports() {
               notify("Export successful");
             }}
           >
-            <FiFileText /> Export PDF
+            <FiFileText /> Download PDF report
           </button>
-          <button className="btn-secondary" onClick={() => downloadText("finvault-transactions.csv", exportCsv(), "text/csv")}><FiDownload /> CSV</button>
+          <button className="btn-secondary" onClick={() => downloadText("finvault-transactions.csv", exportCsv(), "text/csv")}><FiDownload /> Export CSV</button>
         </div>
       </section>
 
@@ -50,11 +50,11 @@ export default function Reports() {
       <section className="grid gap-6 xl:grid-cols-2">
         <div className="panel">
           <h2 className="mb-4 text-lg font-black">Budget Summary</h2>
-          <div className="space-y-3">{budgets.map((budget) => <div key={budget.id} className="flex justify-between rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800"><span>{budget.category}</span><b>{formatCurrency(budget.amount, settings.currency)}</b></div>)}</div>
+          <div className="space-y-3">{budgets.map((budget) => <div key={budget.id} className="flex justify-between rounded-xl bg-slate-50 p-3 text-sm dark:bg-[#1a342d]"><span>{budget.category}</span><b>{formatCurrency(budget.amount, settings.currency)}</b></div>)}</div>
         </div>
         <div className="panel">
           <h2 className="mb-4 text-lg font-black">Savings Summary</h2>
-          <div className="space-y-3">{savingsGoals.map((goal) => <div key={goal.id} className="flex justify-between rounded-xl bg-slate-50 p-3 text-sm dark:bg-slate-800"><span>{goal.name}</span><b>{Math.round((goal.current / goal.target) * 100)}%</b></div>)}</div>
+          <div className="space-y-3">{savingsGoals.map((goal) => <div key={goal.id} className="flex justify-between rounded-xl bg-slate-50 p-3 text-sm dark:bg-[#1a342d]"><span>{goal.name}</span><b>{Math.round((goal.current / goal.target) * 100)}%</b></div>)}</div>
         </div>
       </section>
 

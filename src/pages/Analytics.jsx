@@ -24,6 +24,9 @@ export default function Analytics() {
   const utilization = budgetUtilization(transactions, budgets);
   const heatmap = dailySpendingHeatmap(transactions);
   const topGoal = [...savingsGoals].sort((a, b) => b.current / b.target - a.current / a.target)[0];
+  const tooltipStyle = settings.theme === "dark"
+    ? { backgroundColor: "#122721", border: "1px solid #29443b", borderRadius: 12, color: "#f1f5f9" }
+    : { backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 12, color: "#0f172a" };
 
   return (
     <div className="space-y-6 pb-16 lg:pb-0">
@@ -38,10 +41,10 @@ export default function Analytics() {
         <AnalyticsCard title="Monthly Income vs Expense">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={trends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke={settings.theme === "dark" ? "#29443b" : "#e2e8f0"} />
               <XAxis dataKey="month" stroke="#94a3b8" />
               <YAxis stroke="#94a3b8" />
-              <Tooltip />
+              <Tooltip contentStyle={tooltipStyle} />
               <Bar dataKey="income" fill="#10b981" radius={[8, 8, 0, 0]} />
               <Bar dataKey="expenses" fill="#4f46e5" radius={[8, 8, 0, 0]} />
             </BarChart>
@@ -53,7 +56,7 @@ export default function Analytics() {
             <LineChart data={savings}>
               <XAxis dataKey="month" stroke="#94a3b8" />
               <YAxis stroke="#94a3b8" />
-              <Tooltip />
+              <Tooltip contentStyle={tooltipStyle} />
               <Line type="monotone" dataKey="cumulativeSavings" stroke="#10b981" strokeWidth={3} />
             </LineChart>
           </ResponsiveContainer>
@@ -65,7 +68,7 @@ export default function Analytics() {
               <Pie data={categories} dataKey="value" nameKey="name" innerRadius={58} outerRadius={96} paddingAngle={3}>
                 {categories.map((entry, index) => <Cell key={entry.name} fill={colors[index % colors.length]} />)}
               </Pie>
-              <Tooltip />
+              <Tooltip contentStyle={tooltipStyle} />
             </PieChart>
           </ResponsiveContainer>
         </AnalyticsCard>
@@ -75,7 +78,7 @@ export default function Analytics() {
             <BarChart data={utilization}>
               <XAxis dataKey="category" stroke="#94a3b8" />
               <YAxis stroke="#94a3b8" />
-              <Tooltip />
+              <Tooltip contentStyle={tooltipStyle} />
               <Bar dataKey="percent" fill="#06b6d4" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -88,7 +91,7 @@ export default function Analytics() {
           {heatmap.map((day) => {
             const intensity = Math.min(1, day.amount / 10000);
             return (
-              <div key={day.date} className="aspect-square rounded-lg border border-slate-200 p-2 text-[10px] dark:border-white/10" style={{ backgroundColor: `rgba(16, 185, 129, ${0.12 + intensity * 0.65})` }}>
+              <div key={day.date} className="aspect-square rounded-lg border border-slate-200 p-2 text-[10px] dark:border-[#29443b]" style={{ backgroundColor: `rgba(16, 185, 129, ${0.12 + intensity * 0.65})` }}>
                 <span className="font-bold">{new Date(day.date).getDate()}</span>
               </div>
             );

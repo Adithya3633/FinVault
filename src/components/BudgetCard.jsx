@@ -17,7 +17,7 @@ export default function BudgetCard({ budget, onEdit, onDelete }) {
           <button className="btn-secondary h-10 w-10 px-0" onClick={() => onDelete(budget.id)} aria-label="Delete budget" title="Delete"><FiTrash2 /></button>
         </div>
       </div>
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-[#29443b]">
         <div className={`h-full rounded-full ${exceeded ? "bg-rose-500" : "bg-emerald-500"}`} style={{ width: `${Math.min(budget.percent, 100)}%` }} />
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2 text-sm">

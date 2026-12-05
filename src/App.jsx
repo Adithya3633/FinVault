@@ -12,11 +12,11 @@ import Settings from "./pages/Settings.jsx";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-950 transition-colors dark:bg-vault-navy dark:text-white">
+    <div className="min-h-screen bg-[#f3f6f4] text-slate-950 transition-colors dark:bg-[#091512] dark:text-slate-100">
       <Sidebar />
       <div className="lg:pl-72">
         <Navbar />
-        <main className="px-4 pb-10 pt-4 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-[1680px] px-4 pb-10 pt-6 sm:px-6 lg:px-8">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/transactions" element={<Transactions />} />

@@ -3,7 +3,7 @@ export default function DashboardCard({ title, value, icon: Icon, accent = "emer
     emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300",
     cyan: "bg-cyan-50 text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-300",
     indigo: "bg-indigo-50 text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-300",
-    slate: "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-200",
+    slate: "bg-slate-100 text-slate-600 dark:bg-[#1a342d] dark:text-slate-200",
   };
   return (
     <article className="panel">
